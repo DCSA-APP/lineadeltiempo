@@ -5,9 +5,459 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Capítulo I - Raíces de una tradición educativa</title>
 <link href="https://fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet">
-<link rel="stylesheet" href="lineadeltiempo.css">
 </head>
+<style>
+/* =====================================================
+   CAPÍTULO I · ESTILOS AUTÓNOMOS
+   Base visual y componentes propios del capítulo
+===================================================== */
 
+:root {
+    --azul: #22508e;
+    --dorado: #a2915f;
+    --crema: #f4f1ea;
+    --texto: #333333;
+    --ancho-contenido: 900px;
+}
+
+/* ---------- BASE ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+}
+
+.container {
+    width: min(900px, calc(100% - 32px));
+    margin: 80px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    color: var(--azul);
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+h2 {
+    margin-top: 50px;
+    color: var(--dorado);
+    line-height: 1.3;
+}
+
+h3 {
+    color: #555;
+    font-weight: 400;
+}
+
+p {
+    line-height: 1.8;
+}
+
+/* ---------- PORTADA ---------- */
+
+.hero {
+    position: relative;
+    height: 70vh;
+    min-height: 380px;
+    max-height: 680px;
+    margin-bottom: 60px;
+    overflow: hidden;
+    border-radius: 10px;
+
+    /* Se conserva la imagen que ya utiliza el capítulo I */
+    background:
+        url('img/hero-cap3.webp')
+        center / cover no-repeat;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: inherit;
+}
+
+.hero-text {
+    position: absolute;
+    z-index: 2;
+    right: 40px;
+    bottom: 40px;
+    left: 40px;
+    color: #fff;
+}
+
+.hero-text h1 {
+    margin: 0;
+    color: #fff;
+}
+
+.hero-text p {
+    margin-bottom: 0;
+    color: #fff;
+}
+
+/* ---------- IDENTIDAD DEL CAPÍTULO ---------- */
+
+.chapter-title {
+    color: var(--dorado);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.big-text {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* ---------- BLOQUES NARRATIVOS Y ANIMACIÓN ---------- */
+
+.story-block {
+    margin: 85px 0;
+    opacity: 0;
+    transform: translateY(60px) scale(0.98);
+    filter: blur(6px);
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        filter 1s ease;
+}
+
+.story-block.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* Evita animar dos veces el video de Salazar y García.
+   El contenedor exterior conserva la animación narrativa. */
+.cinematic-video .media-block {
+    margin: 0;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+}
+
+/* ---------- DESTACADOS ---------- */
+
+.highlight {
+    padding: 25px;
+    background: rgba(162, 145, 95, 0.12);
+    border-left: 5px solid var(--dorado);
+    border-radius: 10px;
+}
+
+.highlight h2 {
+    margin-top: 0;
+}
+
+/* ---------- FOTOGRAFÍAS Y PIES DE FOTO ---------- */
+
+.photo-frame {
+    overflow: hidden;
+    border: 1px solid rgba(162, 145, 95, 0.28);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.76);
+    box-shadow: 0 12px 30px rgba(35, 48, 65, 0.08);
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.photo-caption {
+    padding: 16px 19px 18px;
+    color: #4d4d4d;
+    font-size: 0.94rem;
+    line-height: 1.65;
+}
+
+.photo-caption strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--azul);
+    font-size: 1rem;
+}
+
+/* ---------- BLOQUES CINEMATOGRÁFICOS ---------- */
+
+.cinematic {
+    padding: 80px 30px;
+    border-radius: 10px;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.cinematic p {
+    color: #fff;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+/* ---------- IMÁGENES Y VIDEOS ---------- */
+
+.media-block {
+    width: 100%;
+    max-width: 100%;
+    margin: 40px 0;
+    overflow: hidden;
+}
+
+.media-block img,
+.media-block video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.media-block img:hover,
+.media-block video:hover {
+    transform: scale(1.02);
+}
+
+/* Iframes de YouTube: proporción 16:9 adaptable */
+.media-block iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 0;
+    border: 0;
+    border-radius: 10px;
+    background: #111;
+}
+
+/* ---------- NAVEGACIÓN ENTRE CAPÍTULOS ---------- */
+
+.chapter-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin-top: 80px;
+}
+
+.chapter-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: var(--azul);
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(34, 80, 142, 0.15);
+    transition:
+        background-color 0.22s ease,
+        transform 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.chapter-nav a:first-child {
+    justify-self: start;
+}
+
+.chapter-nav a:nth-child(2) {
+    justify-self: center;
+}
+
+.chapter-nav a:last-child {
+    justify-self: end;
+}
+
+.chapter-nav a:hover {
+    background: var(--dorado);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- BOTÓN FLOTANTE VOLVER ARRIBA ---------- */
+
+.back-top {
+    position: fixed !important;
+    right: clamp(16px, 2.5vw, 30px) !important;
+    bottom: clamp(16px, 2.5vw, 30px) !important;
+    z-index: 9999 !important;
+    display: none;
+    width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 50% !important;
+    background: var(--azul) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+    font: 700 23px/1 Arial, sans-serif !important;
+    cursor: pointer;
+    opacity: 0.96;
+    transition:
+        transform 0.22s ease,
+        background-color 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.back-top:hover {
+    background: var(--dorado) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* ---------- ACCESIBILIDAD ---------- */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--dorado);
+    outline-offset: 4px;
+}
+
+/* ---------- TABLETAS Y MÓVILES ---------- */
+
+@media (max-width: 700px) {
+    .container {
+        margin: 35px auto;
+        padding: 24px;
+    }
+
+    .hero {
+        height: 55vh;
+        min-height: 320px;
+        margin-bottom: 40px;
+    }
+
+    .hero-text {
+        right: 25px;
+        bottom: 25px;
+        left: 25px;
+    }
+
+    .hero-text h1,
+    h1 {
+        font-size: 28px;
+    }
+
+    .big-text {
+        font-size: 18px;
+    }
+
+    .story-block {
+        margin: 60px 0;
+    }
+
+    .cinematic {
+        padding: 55px 22px;
+    }
+
+    .chapter-nav {
+        gap: 8px;
+    }
+
+    .chapter-nav a {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: calc(100% - 20px);
+        margin: 20px auto;
+        padding: 18px;
+    }
+
+    .hero {
+        height: 52vh;
+        min-height: 280px;
+    }
+
+    .hero-text h1,
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .big-text {
+        font-size: 17px;
+    }
+
+    .cinematic {
+        padding: 42px 18px;
+    }
+
+    .cinematic p {
+        font-size: 18px;
+    }
+
+    .photo-caption {
+        padding: 13px 15px 15px;
+    }
+
+    .chapter-nav a {
+        padding: 9px 8px;
+        font-size: 0.78rem;
+    }
+
+    .back-top {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 21px !important;
+    }
+}
+
+/* ---------- RESPETO A MOVIMIENTO REDUCIDO ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .story-block {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+</style>
 <body>
 <div class="container">
 	
@@ -110,10 +560,11 @@
 	</div>
 
 	<!-- Navegación UX -->
-	<div class="chapter-nav">
-		<a href="index.html">🏠 Timeline</a> 
-		<a href="capitulo2.html">Capítulo II →</a>
-	</div>
+<div class="chapter-nav">
+    <a href="prologo.html">← Prólogo</a>
+    <a href="index.html">🏠 Timeline</a>
+    <a href="capitulo2.html">Capítulo II →</a>
+</div>
 
 <!-- cierre de container -->
 </div>

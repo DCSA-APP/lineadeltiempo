@@ -5,12 +5,277 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Capítulo II - Celaya: el despertar de una vocación educativa</title>
 <link href="https://fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet">
-<link rel="stylesheet" href="lineadeltiempo.css">
+
 
 <style>
-/* =========================================
-   CAPÍTULO II · MURO DE MEMORIA HISTÓRICA
-   ========================================= */
+/* =====================================================
+   LÍNEA DEL TIEMPO · CAPÍTULO II
+   BASE AUTÓNOMA + COMPONENTES + MURO DE MEMORIA
+   ===================================================== */
+
+:root {
+    --azul: #22508e;
+    --dorado: #a2915f;
+    --crema: #f4f1ea;
+    --texto: #333333;
+    --ancho-contenido: 900px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+}
+
+.container {
+    width: min(100% - 32px, var(--ancho-contenido));
+    margin: 80px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+/* ================= TIPOGRAFÍA ================= */
+
+h1 {
+    color: var(--azul);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+h2 {
+    color: var(--dorado);
+    margin-top: 35px;
+}
+
+h3 {
+    color: #555;
+    font-weight: 400;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.big-text {
+    font-size: clamp(1.1rem, 2.5vw, 1.25rem);
+    line-height: 1.8;
+}
+
+.chapter-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+/* ================= PORTADA ================= */
+
+.hero {
+    position: relative;
+    height: 70vh;
+    min-height: 360px;
+    margin-bottom: 60px;
+    background: url('img/hero-cap3.webp') center/cover no-repeat;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+}
+
+.hero-text {
+    position: absolute;
+    z-index: 2;
+    bottom: 40px;
+    left: 40px;
+    right: 30px;
+    color: #fff;
+}
+
+.hero-text h1 {
+    margin: 0;
+    color: #fff;
+}
+
+.hero-text p {
+    color: #fff;
+}
+
+/* ================= BLOQUES NARRATIVOS ================= */
+
+.story-block {
+    margin: 65px 0;
+    opacity: 0;
+    transform: translateY(60px) scale(.98);
+    filter: blur(6px);
+    transition: opacity 1s ease,
+                transform 1s ease,
+                filter 1s ease;
+}
+
+.story-block.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* Tarjetas para la narración ordinaria.
+   No se aplican al muro ni a los bloques especiales. */
+
+.story-block:not(#muro-pioneros):not(.highlight):not(.cinematic):not(.testimony):not(.photo-frame) {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid rgba(162,145,95,.24);
+    border-left: 4px solid var(--dorado);
+    border-radius: 9px;
+    box-shadow: 0 8px 24px rgba(35,48,65,.07);
+}
+
+.story-block:not(#muro-pioneros):not(.highlight):not(.cinematic):not(.testimony):not(.photo-frame) h2:first-child {
+    margin-top: 0;
+}
+
+.story-block:not(#muro-pioneros):not(.highlight):not(.cinematic):not(.testimony):not(.photo-frame) h3 {
+    color: var(--azul);
+    font-weight: 700;
+}
+
+/* ================= DESTACADOS ================= */
+
+.highlight {
+    padding: 25px;
+    background: rgba(162,145,95,.12);
+    border-left: 5px solid var(--dorado);
+    border-radius: 6px;
+}
+
+.highlight .big-text {
+    color: var(--azul);
+    font-family: Georgia, serif;
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* ================= BLOQUES CINEMATOGRÁFICOS ================= */
+
+.cinematic {
+    padding: 80px 30px;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 15px 30px rgba(0,0,0,.3);
+}
+
+.cinematic p {
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+.cinematic h2 {
+    color: #fff;
+}
+
+/* ================= FOTOGRAFÍAS ================= */
+
+.photo-frame {
+    overflow: hidden;
+    background: rgba(255,255,255,.76);
+    border: 1px solid rgba(162,145,95,.28);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(35,48,65,.08);
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.photo-caption {
+    padding: 16px 19px 18px;
+    color: #4d4d4d;
+    font-size: .94rem;
+    line-height: 1.65;
+}
+
+.photo-caption strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--azul);
+    font-size: 1rem;
+}
+
+/* ================= TESTIMONIOS ================= */
+
+.testimony {
+    padding: 50px 30px;
+    background: #111;
+    color: #fff;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,.3);
+}
+
+.testimony-label {
+    margin-bottom: 15px;
+    color: var(--dorado);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.testimony h2 {
+    margin-top: 10px;
+    color: #fff;
+}
+
+.testimony p {
+    max-width: 700px;
+    margin: 15px auto;
+    color: #ddd;
+}
+
+/* ================= VIDEOS ================= */
+
+iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin: 30px auto 0;
+    border: 0;
+    border-radius: 8px;
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
+/* =====================================================
+   MURO DE MEMORIA HISTÓRICA
+   ESTILOS ORIGINALES CONSERVADOS
+   ===================================================== */
 
 #muro-pioneros {
     position: relative;
@@ -20,8 +285,6 @@
     border-top: 3px solid #a2915f;
     border-bottom: 1px solid rgba(34, 80, 142, 0.20);
 }
-
-/* Encabezado editorial */
 
 #pioneros-encabezado {
     max-width: 850px;
@@ -54,8 +317,6 @@
     line-height: 1.8;
 }
 
-/* Composición compartida */
-
 #pioneros-archivo {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -63,8 +324,6 @@
     max-width: 1120px;
     margin: 0 auto;
 }
-
-/* Cada maestro forma parte del mismo conjunto */
 
 #pioneros-archivo .pionero {
     min-width: 0;
@@ -81,8 +340,6 @@
     background: #ffffff;
     border-top-color: #22508e;
 }
-
-/* Retratos contenidos: no se recortan */
 
 #pioneros-archivo .pionero-retrato {
     display: flex;
@@ -101,8 +358,6 @@
     object-fit: contain;
     object-position: center;
 }
-
-/* Nombre y semblanza */
 
 #pioneros-archivo .pionero-numero {
     display: block;
@@ -127,8 +382,6 @@
     line-height: 1.75;
 }
 
-/* Cierre común del muro */
-
 #pioneros-archivo-cierre {
     max-width: 800px;
     margin: 30px auto 0;
@@ -141,7 +394,7 @@
     font-style: italic;
 }
 
-/* Adaptación a pantallas medianas */
+/* RESPONSIVE ORIGINAL DEL MURO */
 
 @media (max-width: 800px) {
     #pioneros-archivo {
@@ -155,8 +408,6 @@
         justify-self: center;
     }
 }
-
-/* Adaptación a móviles */
 
 @media (max-width: 520px) {
     #muro-pioneros {
@@ -212,12 +463,175 @@
     }
 }
 
+/* ================= NAVEGACIÓN ================= */
+
+.chapter-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 12px;
+    margin-top: 80px;
+}
+
+.chapter-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 11px 14px;
+    background: var(--azul);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 999px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: background-color .22s ease,
+                transform .22s ease;
+}
+
+.chapter-nav a:hover {
+    background: var(--dorado);
+    transform: translateY(-2px);
+}
+
+/* ================= BOTÓN ARRIBA ================= */
+
+.back-top {
+    position: fixed !important;
+    right: clamp(16px, 2.5vw, 30px) !important;
+    bottom: clamp(16px, 2.5vw, 30px) !important;
+    z-index: 9999 !important;
+    display: none;
+    width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.35) !important;
+    border-radius: 50% !important;
+    background: var(--azul) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.22) !important;
+    font: 700 23px/1 Arial, sans-serif !important;
+    cursor: pointer;
+    opacity: .96;
+    transition: transform .22s ease,
+                background-color .22s ease;
+}
+
+.back-top:hover {
+    background: var(--dorado) !important;
+    transform: translateY(-3px);
+}
+
+/* ================= ACCESIBILIDAD ================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--dorado);
+    outline-offset: 4px;
+}
+
+/* ================= TABLETAS ================= */
+
+@media (max-width: 700px) {
+    .container {
+        width: calc(100% - 20px);
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    .hero {
+        height: 55vh;
+        min-height: 300px;
+    }
+
+    .hero-text {
+        left: 25px;
+        right: 20px;
+        bottom: 25px;
+    }
+
+    .story-block {
+        margin: 50px 0;
+    }
+
+    .story-block:not(#muro-pioneros):not(.highlight):not(.cinematic):not(.testimony):not(.photo-frame) {
+        padding: 24px 20px;
+    }
+
+    .cinematic {
+        padding: 55px 20px;
+    }
+
+    .testimony {
+        padding: 40px 20px;
+    }
+
+    .chapter-nav {
+        gap: 8px;
+    }
+
+    .chapter-nav a {
+        padding: 10px 8px;
+        font-size: .88rem;
+    }
+
+    .back-top {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 21px !important;
+    }
+}
+
+/* ================= MÓVILES ================= */
+
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 1.65rem;
+    }
+
+    .big-text {
+        font-size: 1.05rem;
+    }
+
+    .chapter-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-nav a {
+        width: 100%;
+    }
+}
+
+/* ================= MOVIMIENTO REDUCIDO ================= */
+
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .story-block {
+        transition: none;
+        transform: none;
+        filter: none;
+    }
+
+    .story-block:not(.visible) {
+        opacity: 1;
+    }
+
     #pioneros-archivo .pionero {
+        transition: none;
+    }
+
+    .chapter-nav a,
+    .back-top {
         transition: none;
     }
 }
 </style>
+
 
 </head>
 

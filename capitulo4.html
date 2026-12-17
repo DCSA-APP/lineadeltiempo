@@ -7,93 +7,56 @@
 <link href="https://fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet">
 <style>
 
-/* Root
+
+/* =========================================
+   BASE Y VARIABLES DE DISEÑO
+========================================= */
+
 :root {
     --azul: #22508e;
     --dorado: #a2915f;
     --crema: #f4f1ea;
     --texto: #333333;
     --ancho-contenido: 900px;
-}
 
-html { scroll-behavior: smooth; }
-:root {
     --timeline-blue: #22508e;
-    --timeline-gold: #a2915F;
+    --timeline-gold: #a2915f;
     --timeline-paper: #f4f1ea;
     --timeline-ink: #333333;
 }
 
-/* BASE: mantener la composición actual */
+/* BASE */
+
+html {
+    scroll-behavior: smooth;
+}
+
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+/* PROTECCIÓN GENERAL DE MEDIOS */
 
-body {
-    background-color: var(--crema);
-    color: var(--texto);
-}
-
-/* CONTENEDOR: no cambiar sus proporciones ni su padding
-   sin revisar primero la composición de la página */
-.container {
-    max-width: var(--ancho-contenido);
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* TÍTULOS: unificar la paleta, no sus tamaños particulares */
-h1 {
-    color: var(--azul);
-}
-
-h2 {
-    color: var(--dorado);
-}
-
-
-/* IMÁGENES: protección general contra desbordamientos.
-   No definir aquí height, object-fit ni aspect-ratio. */
-img {
-    max-width: 100%;
-}
-
-/* GALERÍAS Y LIGHTBOX:
-   conservar íntegramente sus reglas originales.
-   No sobrescribir:
-   .gallery img
-   .gallery-wide
-   .slider
-   .slides
-   .photo-frame img
-   .lightbox
-   .lightbox img
-   .lightbox-close
-   .lightbox-prev
-   .lightbox-next
-*/
-
-/* VIDEO: no cambiar la proporción ni el encuadre del archivo */
+img,
 video {
     max-width: 100%;
 }
 
+/* ACCESIBILIDAD */
 
-/* ACCESIBILIDAD: respetar la preferencia de movimiento reducido */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--dorado);
+    outline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
 }
-
----------------------------------------------------
----------------------------------------------------
 
 
 
@@ -238,30 +201,6 @@ html{
 }
 
 /* Tarjetas */
-
-.director-card{
-    background:#181818;
-    color:#fff;
-    border:1px solid rgba(162,145,95,.25);
-}
-
-/* Al pasar el cursor */
-
-.director-card:hover{
-    background:#a2915F !important;
-    color:#111 !important;
-    border-color:#a2915F !important;
-    transform:translateY(-5px);
-    box-shadow:0 10px 25px rgba(162,145,95,.30);
-}
-
-.director-card:hover strong{
-    color:#111 !important;
-}
-
-.director-card:hover span{
-    color:#222 !important;
-}
 
 .archive-section{
     margin:75px 0 30px;
@@ -973,8 +912,8 @@ button:focus-visible {
 				<!-- ============ ARCHIVO DE PRENSA ============== -->			
 			<div class="archive-section story-block">
 				<div class="archive-label">Archivo · memoria oral y prensa</div>
-				<h2>Una presencia velada</h2>
-				<p class="archive-lead"> Hacia el cierre, un fragmento audiovisual y los recortes de prensa permiten abrir una segunda lectura del periodo: la huella del contador Germán Rodríguez Frías aparece de manera discreta, como parte de la memoria que acompaña esta historia.</p>
+				<h2>Otras huellas de una época</h2>
+				<p class="archive-lead"> Hacia el cierre, el material audiovisual y los recortes de prensa incorporan otros testimonios de la época y permiten reconocer distintas huellas que forman parte de la memoria institucional.</p>
 				<iframe
     class="archive-video"
     src="https://www.youtube.com/embed/bvzWvNpbH-8"
@@ -1007,25 +946,29 @@ button:focus-visible {
     allowfullscreen>
 </iframe>
 			</div>
-			<div class="archive-section story-block">
-				<div class="archive-label">memoria audiovisual · Antes de ser historia</div>
-				<h2></h2>
-				<p class="archive-lead">
-				Antes de convertirse en historia, fueron momentos.
-				Jóvenes que aprendían, profesores que enseñaban, compañeros que compartían, generaciones que pasaban y una institución que crecía con ellos.
-				</p>
-				Algunas fotografías guardan más que una imagen: guardan una vida.
-				</p>
-				ESCACE · 1948–2001
-				</p>
+	<div class="archive-section story-block">
+    <div class="archive-label">memoria audiovisual · Antes de ser historia</div>
+    <h2>Antes de ser historia</h2>
+
+    <p class="archive-lead">
+        Antes de convertirse en historia, fueron momentos.
+        Jóvenes que aprendían, profesores que enseñaban, compañeros que compartían, generaciones que pasaban y una institución que crecía con ellos.
+    </p>
+
+    <p>Algunas fotografías guardan más que una imagen: guardan una vida.</p>
+
+    <p>ESCACE · 1948–2001</p>
+	
 <iframe
     class="archive-video"
     src="https://www.youtube.com/embed/6nuqu4bq6h4"
     title="Cierre"
     allowfullscreen>
-</iframe>				<div class="archive-caption">
-					Antes de ser historia, fueron momentos. Antes de ser legado, fueron personas.
-				</div>
+</iframe>
+
+<div class="archive-caption">
+    Antes de ser historia, fueron momentos. Antes de ser legado, fueron personas.
+</div>
 			</div>
 				
 				<!-- ============ Navegación UX ============== -->	
@@ -1034,7 +977,7 @@ button:focus-visible {
 
 				<a href="index.html">🏠 Timeline</a>
 				
-				<a href="capitulo5.html">Capítulo IV →</a>
+				<a href="epilogo.html">Epílogo →</a>
 			</div>
 
 				<!-- ============ cierre de container ============== -->	
